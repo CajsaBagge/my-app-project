@@ -1,0 +1,89 @@
+CREATE TABLE products (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  description TEXT,
+  image_url TEXT,
+  brand TEXT,
+  sku TEXT UNIQUE,
+  price REAL NOT NULL,
+  publish_date TEXT,
+  category TEXT
+);
+
+
+INSERT INTO products (name, description, image_url, brand, sku, price, publish_date, category) VALUES
+('Tesla Model S', 'Elbil med lång räckvidd och snabb acceleration.', '/assets/images/tesla-model-s.jpg', 'Tesla', 'TES-MODELS', 900000, '2024-01-10', 'Elbilar'),
+('BMW iX', 'Lyxig el-SUV med modern design och avancerad teknik.', '/assets/images/bmw-ix.jpg', 'BMW', 'BMW-IX', 850000, '2024-02-05', 'Elbilar'),
+('Audi e-tron', 'Elektrisk SUV med komfort och prestanda.', '/assets/images/audi-e-tron.jpg', 'Audi', 'AUDI-ETRON', 800000, '2024-03-01', 'Elbilar'),
+('Porsche Taycan', 'Sportig elbil med hög prestanda och snygg design.', '/assets/images/porsche-taycan.jpg', 'Porsche', 'POR-TAYCAN', 950000, '2024-04-10', 'Elbilar'),
+('Nissan Leaf', 'Prisvärd elbil med kompakt design och låg driftkostnad.', '/assets/images/nissan-leaf.jpg', 'Nissan', 'NIS-LEAF', 350000, '2024-05-01', 'Elbilar'),
+('Volkswagen ID.4', 'Praktisk SUV med elektrisk drivlina och modern teknik.', '/assets/images/vw-id4.jpg', 'Volkswagen', 'VW-ID4', 450000, '2024-06-05', 'Elbilar'),
+('Ford Mustang Mach-E', 'El-SUV med sportig design och kraftfull motor.', '/assets/images/ford-mustang-mach-e.jpg', 'Ford', 'FORD-ME', 700000, '2024-07-01', 'Elbilar'),
+ -- Valde att ta med andra bilar, för hade bara elbilar från början
+
+ INSERT INTO products (name, description, image_url, brand, sku, price, publish_date, category) VALUES
+('Toyota Corolla Hybrid', 'Populär hybridbil med låg bränsleförbrukning och pålitlig prestanda.', '/assets/images/toyota-corolla-hybrid.jpg', 'Toyota', 'TOY-COR-HYB', 280000, '2024-07-15', 'Hybrid'),
+('Volvo XC60 B5', 'Mellanstor SUV med mildhybridteknik, säkerhet och komfort i toppklass.', '/assets/images/volvo-xc60.jpg', 'Volvo', 'VOL-XC60-B5', 520000, '2024-08-20', 'Hybrid'),
+('BMW 320i', 'Klassisk sedan med bensinmotor, sportig känsla och hög körglädje.', '/assets/images/bmw-320i.jpg', 'BMW', 'BMW-320I', 430000, '2024-09-10', 'Bensin'),
+('Volkswagen Golf TDI', 'Kompaktbil med dieselmotor, känd för sin driftsäkerhet och effektivitet.', '/assets/images/vw-golf-tdi.jpg', 'Volkswagen', 'VW-GOLF-TDI', 310000, '2024-10-18', 'Diesel'),
+('Audi A6 TFSI', 'Lyxig sedan med bensinmotor, avancerad teknik och premiumkomfort.', '/assets/images/audi-a6-tfsi.jpg', 'Audi', 'AUD-A6-TFSI', 600000, '2024-11-12', 'Bensin'),
+('Ford Kuga Hybrid', 'Praktisk SUV med hybridteknik, kombinerar effektivitet och flexibilitet.', '/assets/images/ford-kuga-hybrid.jpg', 'Ford', 'FOR-KUGA-HYB', 370000, '2024-12-01', 'Hybrid');
+
+
+
+
+CREATE TABLE customers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT UNIQUE NOT NULL,
+    firstname TEXT NOT NULL,
+    lastname TEXT NOT NULL,
+    customerid TEXT UNIQUE
+);
+
+INSERT INTO customers (email, firstname, lastname, customerid) VALUES
+('alice@example.com', 'Alice', 'Andersson', 'CUST-001'),
+('bob@example.com', 'Bob', 'Bengtsson', 'CUST-002'),
+('carol@example.com', 'Carol', 'Carlsson', 'CUST-003');
+
+CREATE TABLE orders (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    order_date TEXT NOT NULL,
+    total_amount REAL NOT NULL,
+    customer_id INTEGER NOT NULL,
+    FOREIGN KEY (customer_id) REFERENCES customers(id) ON DELETE CASCADE
+);
+
+INSERT INTO orders (order_date, total_amount, customer_id) VALUES
+('2025-09-01', 900000, 1),  
+('2025-09-02', 850000, 2), 
+('2025-09-03', 350000, 3);  
+
+CREATE TABLE order_lines (
+    order_id INTEGER NOT NULL,
+    product_id INTEGER NOT NULL,
+    quantity INTEGER NOT NULL DEFAULT 1,
+    PRIMARY KEY (order_id, product_id),
+    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+);
+
+INSERT INTO order_lines (order_id, product_id, quantity) VALUES
+(1, 1, 1), 
+(2, 2, 1), 
+(3, 3, 2); 
+
+
+CREATE TABLE favorites (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    customer_id INTEGER NOT NULL,
+    product_id INTEGER NOT NULL,
+    UNIQUE(customer_id, product_id),
+    FOREIGN KEY (customer_id) REFERENCES customers(id) ON DELETE CASCADE,
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+);
+
+
+
+
+
+

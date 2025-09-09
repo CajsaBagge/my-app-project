@@ -1,27 +1,54 @@
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 
 const LoginPage = () => {
-  const {login} = useAuth();
+
+  const { login, error } = useAuth();
   const navigate = useNavigate();
 
-    const handleLogin = (e) => {
+  const [form, setForm] = useState({
+    email: "",
+    password: ""
+  });
+
+  const handleChange = (e) => {
+
+    const { name, value } = e.target;
+
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleLogin = async (e) => {
     e.preventDefault();
-    login(); // uppdaterar context
-    navigate("/home"); // skicka till home
+
+    try {
+      await login(form.email, form.password);
+      navigate("/"); // skicka till home efter login
+    } catch (err) {
+      console.error("Login misslyckades:", err.message);
+    }
   };
 
   return (
-    <>
-{/*Ska utveckla detta, men för att skapa upp routerna behövde jah en loginpage*/ }  
-        <form onSubmit={handleLogin}>
-      <input type="text" placeholder="Användarnamn" />
-      <input type="password" placeholder="Lösenord" />
+
+    <div>
+    <form onSubmit={handleLogin}>
+      <input name="email" value={form.email} onChange={handleChange} placeholder="Email" />
+      <input name="password" type="password" value={form.password} onChange={handleChange} placeholder="Lösenord" />
       <button type="submit">Logga in</button>
+      {error && <p style={{ color: "red" }}>{error}</p>}
     </form>
 
-    
-    </>
+    <Link to="/register">
+    <p>Skapa konto </p>
+    </Link>
+
+    </div>
+
+
   );
-}
+};
+
 export default LoginPage;

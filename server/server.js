@@ -1,10 +1,125 @@
 import express from "express";
 import Database from "better-sqlite3";
+import { v4 as uuidv4 } from "uuid";
+
+function slugify(text) {
+  return text
+    .toString()
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, '-')      // mellanslag → bindestreck
+    .replace(/[^\w\-]+/g, '')  // ta bort ogiltiga tecken
+    .replace(/\-\-+/g, '-');   // flera bindestreck → ett
+}
+
+const db = new Database('./db/mydatabase.db', {
+  verbose: console.log
+});
 
 const app = express();
 const port = 8000;
 
 app.use(express.json());
+
+// ======================
+// PRODUCTS
+// ======================
+app.get("/api/products", (req, res) => {
+  const products = db.prepare("SELECT * FROM products").all();
+  res.json(products);
+});
+
+app.get("/api/products/:slug", (req, res) => {
+  const product = db.prepare("SELECT * FROM products WHERE slug = ?").get(req.params.slug);
+  res.json(product);
+});
+
+
+
+// ======================
+// CUSTOMERS
+// ======================
+app.get("/api/customers", (req, res) => {
+  const customers = db.prepare("SELECT * FROM customers").all();
+  res.json(customers);
+});
+
+app.get("/api/customers/:id", (req, res) => {
+  const customer = db.prepare("SELECT * FROM customers WHERE id = ?").get(req.params.id);
+  res.json(customer);
+});
+
+app.post("/api/register", (req, res) => {
+  const { email, password, firstname, lastname } = req.body;
+
+  try {
+    const existingUser = db.prepare("SELECT * FROM customers WHERE email = ?").get(email);
+    if (existingUser) return res.status(400).json({ error: "Email är redan registrerat" });
+
+    const customerid = "CUST-" + uuidv4().slice(0, 8);
+
+    const stmt = db.prepare(`
+      INSERT INTO customers (email, firstname, lastname, password, customerid)
+      VALUES (?, ?, ?, ?, ?)
+    `);
+    const result = stmt.run(email, firstname, lastname, password, customerid);
+
+    res.status(201).json({
+      message: "Användare registrerad",
+      userId: result.lastInsertRowid,
+      customerid
+    });
+  } catch (error) {
+    console.error("Fel vid registrering:", error);
+    res.status(500).json({ error: "Något gick fel på servern" });
+  }
+});
+
+// ======================
+// LOGIN
+// ======================
+app.post("/api/login", (req, res) => {
+  const { email, password } = req.body;
+
+  try {
+    const user = db.prepare("SELECT * FROM customers WHERE email = ?").get(email);
+
+    if (!user) return res.status(400).json({ error: "Felaktigt email" });
+    if (user.password !== password) return res.status(400).json({ error: "Felaktigt lösenord" });
+
+    res.json({ message: "Login lyckades", user });
+  } catch (error) {
+    console.error("Login error:", error);
+    res.status(500).json({ error: "Något gick fel på servern" });
+  }
+});
+
+
+// ======================
+// ORDERS
+// ======================
+app.get("/api/orders", (req, res) => {
+  const orders = db.prepare("SELECT * FROM orders").all();
+  res.json(orders);
+});
+
+app.get("/api/orders/:id", (req, res) => {
+  const order = db.prepare("SELECT * FROM orders WHERE id = ?").get(req.params.id);
+  res.json(order);
+});
+
+// ======================
+// ORDER_LINES
+// ======================
+app.get("/api/order_lines", (req, res) => {
+  const orderLines = db.prepare("SELECT * FROM order_lines").all();
+  res.json(orderLines);
+});
+
+app.get("/api/order_lines/:order_id", (req, res) => {
+  const orderLines = db.prepare("SELECT * FROM order_lines WHERE order_id = ?").all(req.params.order_id);
+  res.json(orderLines);
+});
 
 
 

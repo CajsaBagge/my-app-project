@@ -26,44 +26,49 @@ import AdminAddProducts from "./routes/admin/AdminAddProducts";
 
 // Context
 import { AuthProvider } from "./context/AuthContext";
+import { ProductProvider } from "./context/ProductContext";
+import { CartProvider } from "./context/CartContext";
 
 // Components
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
-
   return (
     <AuthProvider>
-      <Routes>
-        {/* Publika sidor */}
-        <Route element={<DefaultLayout />}>
-          <Route path="/" element={<Home />} />
-          <Route path="/products/:id" element={<ProductDetails />} />
-          <Route path="/categories" element={<CategoryPage />} />
-          <Route path="/search" element={<SearchPage />} />
-          <Route path="/news" element={<NewsPage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-        </Route>
+      <ProductProvider>
+        <CartProvider>
+          <Routes>
+            {/* Publika sidor */}
+            <Route element={<DefaultLayout />}>
+              <Route path="/" element={<Home />} />
+              <Route path="/products/:slug" element={<ProductDetails />} />
+              <Route path="/categories" element={<CategoryPage />} />
+              <Route path="/search" element={<SearchPage />} />
+              <Route path="/news" element={<NewsPage />} />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
+            </Route>
 
-        {/* Protected sidor (kräver inloggning) */}
-        <Route element={<ProtectedRoute />}>
-          <Route element={<DefaultLayout />}>
-            <Route path="/favorites" element={<FavoritePage />} />
-            <Route path="/basket" element={<BasketPage />} />
-            <Route path="/checkout" element={<CheckoutPage />} />
-            <Route path="/order/confirmation" element={<OrderPage />} />
-          </Route>
-        </Route>
+            {/* Protected sidor (kräver inloggning) */}
+            <Route element={<ProtectedRoute />}>
+              <Route element={<DefaultLayout />}>
+                <Route path="/favorites" element={<FavoritePage />} />
+                <Route path="/basket" element={<BasketPage />} />
+                <Route path="/checkout" element={<CheckoutPage />} />
+                <Route path="/order/confirmation" element={<OrderPage />} />
+              </Route>
+            </Route>
 
-        {/* Admin (egen layout och AdminContext ska jag lägga till senare.) */}
-        <Route element={<AdminLayout />}>
-          <Route path="/admin/categories" element={<AdminCategories />} />
-          <Route path="/admin/categories/new" element={<AdminNewCategori />} />
-          <Route path="/admin/products" element={<AdminProducts />} />
-          <Route path="/admin/products/new" element={<AdminAddProducts />} />
-        </Route>
-      </Routes>
+            {/* Admin (egen layout och AdminContext kan läggas till senare) */}
+            <Route element={<AdminLayout />}>
+              <Route path="/admin/categories" element={<AdminCategories />} />
+              <Route path="/admin/categories/new" element={<AdminNewCategori />} />
+              <Route path="/admin/products" element={<AdminProducts />} />
+              <Route path="/admin/products/new" element={<AdminAddProducts />} />
+            </Route>
+          </Routes>
+        </CartProvider>
+      </ProductProvider>
     </AuthProvider>
   );
 }

@@ -28,13 +28,14 @@ import AdminAddProducts from "./routes/admin/AdminAddProducts";
 import { AuthProvider } from "./context/AuthContext";
 import { ProductProvider } from "./context/ProductContext";
 import { CartProvider } from "./context/CartContext";
-
+import { CategoryProvider } from "./context/CategoryContext";
 // Components
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
     <AuthProvider>
+      <CategoryProvider>
       <ProductProvider>
         <CartProvider>
           <Routes>
@@ -42,7 +43,7 @@ function App() {
             <Route element={<DefaultLayout />}>
               <Route path="/" element={<Home />} />
               <Route path="/products/:slug" element={<ProductDetails />} />
-              <Route path="/categories" element={<CategoryPage />} />
+              <Route path="/categories/:categorySlug" element={<CategoryPage />} />
               <Route path="/search" element={<SearchPage />} />
               <Route path="/news" element={<NewsPage />} />
               <Route path="/login" element={<LoginPage />} />
@@ -69,6 +70,7 @@ function App() {
           </Routes>
         </CartProvider>
       </ProductProvider>
+      </CategoryProvider>
     </AuthProvider>
   );
 }

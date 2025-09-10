@@ -25,15 +25,44 @@ app.use(express.json());
 // PRODUCTS
 // ======================
 app.get("/api/products", (req, res) => {
-  const products = db.prepare("SELECT * FROM products").all();
+  const products = db.prepare(`
+    SELECT p.*, c.name AS category_name
+    FROM products p
+    LEFT JOIN categories c ON p.category_id = c.id
+  `).all();
   res.json(products);
 });
 
 app.get("/api/products/:slug", (req, res) => {
-  const product = db.prepare("SELECT * FROM products WHERE slug = ?").get(req.params.slug);
+  const product = db.prepare(`
+    SELECT p.*, c.name AS category_name
+    FROM products p
+    LEFT JOIN categories c ON p.category_id = c.id
+    WHERE p.slug = ?
+  `).get(req.params.slug);
+
   res.json(product);
 });
 
+// ======================
+// CATEGORIES
+// ======================
+
+app.get("/api/categories/:slug/products", (req, res) => {
+  const products = db.prepare(`
+    SELECT p.*, c.name AS category_name
+    FROM products p
+    LEFT JOIN categories c ON p.category_id = c.id
+    WHERE c.slug = ?
+  `).all(req.params.slug);
+
+  res.json(products);
+});
+
+app.get("/api/categories", (req, res) => {
+  const categories = db.prepare("SELECT * FROM categories").all();
+  res.json(categories);
+});
 
 
 // ======================

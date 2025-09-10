@@ -1,34 +1,47 @@
+CREATE TABLE categories (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE
+);
+
+INSERT INTO categories (name) VALUES
+('Elbilar'),
+('Hybrid'),
+('Bensin'),
+('Diesel');
+
+
 CREATE TABLE products (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  name TEXT NOT NULL,
-  description TEXT,
-  image_url TEXT,
-  brand TEXT,
-  sku TEXT UNIQUE,
-  price REAL NOT NULL,
-  publish_date TEXT,
-  category TEXT
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    slug TEXT NOT NULL UNIQUE,
+    description TEXT,
+    image_url TEXT,
+    brand TEXT,
+    sku TEXT UNIQUE,
+    price REAL NOT NULL,
+    publish_date TEXT,
+    category_id INTEGER NOT NULL,
+    FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
 );
 
 
-INSERT INTO products (name, description, image_url, brand, sku, price, publish_date, category) VALUES
-('Tesla Model S', 'Elbil med lång räckvidd och snabb acceleration.', '/assets/images/tesla-model-s.jpg', 'Tesla', 'TES-MODELS', 900000, '2024-01-10', 'Elbilar'),
-('BMW iX', 'Lyxig el-SUV med modern design och avancerad teknik.', '/assets/images/bmw-ix.jpg', 'BMW', 'BMW-IX', 850000, '2024-02-05', 'Elbilar'),
-('Audi e-tron', 'Elektrisk SUV med komfort och prestanda.', '/assets/images/audi-e-tron.jpg', 'Audi', 'AUDI-ETRON', 800000, '2024-03-01', 'Elbilar'),
-('Porsche Taycan', 'Sportig elbil med hög prestanda och snygg design.', '/assets/images/porsche-taycan.jpg', 'Porsche', 'POR-TAYCAN', 950000, '2024-04-10', 'Elbilar'),
-('Nissan Leaf', 'Prisvärd elbil med kompakt design och låg driftkostnad.', '/assets/images/nissan-leaf.jpg', 'Nissan', 'NIS-LEAF', 350000, '2024-05-01', 'Elbilar'),
-('Volkswagen ID.4', 'Praktisk SUV med elektrisk drivlina och modern teknik.', '/assets/images/vw-id4.jpg', 'Volkswagen', 'VW-ID4', 450000, '2024-06-05', 'Elbilar'),
-('Ford Mustang Mach-E', 'El-SUV med sportig design och kraftfull motor.', '/assets/images/ford-mustang-mach-e.jpg', 'Ford', 'FORD-ME', 700000, '2024-07-01', 'Elbilar'),
- -- Valde att ta med andra bilar, för hade bara elbilar från början
+INSERT INTO products (name, slug, description, image_url, brand, sku, price, publish_date, category_id) VALUES
+('Tesla Model S', 'tesla-model-s', 'Elbil med lång räckvidd och snabb acceleration.', '/assets/images/tesla-model-s.jpg', 'Tesla', 'TES-MODELS', 900000, '2024-01-10', 1),
+('BMW iX', 'bmw-ix', 'Lyxig el-SUV med modern design och avancerad teknik.', '/assets/images/bmw-ix.jpg', 'BMW', 'BMW-IX', 850000, '2024-02-05', 1),
+('Audi e-tron', 'audi-e-tron', 'Elektrisk SUV med komfort och prestanda.', '/assets/images/audi-e-tron.jpg', 'Audi', 'AUDI-ETRON', 800000, '2024-03-01', 1),
+('Porsche Taycan', 'porsche-taycan', 'Sportig elbil med hög prestanda och snygg design.', '/assets/images/porsche-taycan.jpg', 'Porsche', 'POR-TAYCAN', 950000, '2024-04-10', 1),
+('Nissan Leaf', 'nissan-leaf', 'Prisvärd elbil med kompakt design och låg driftkostnad.', '/assets/images/nissan-leaf.jpg', 'Nissan', 'NIS-LEAF', 350000, '2024-05-01', 1),
+('Volkswagen ID.4', 'volkswagen-id4', 'Praktisk SUV med elektrisk drivlina och modern teknik.', '/assets/images/vw-id4.jpg', 'Volkswagen', 'VW-ID4', 450000, '2024-06-05', 1),
+('Ford Mustang Mach-E', 'ford-mustang-mach-e', 'El-SUV med sportig design och kraftfull motor.', '/assets/images/ford-mustang-mach-e.jpg', 'Ford', 'FORD-ME', 700000, '2024-07-01', 1),
 
- INSERT INTO products (name, description, image_url, brand, sku, price, publish_date, category) VALUES
-('Toyota Corolla Hybrid', 'Populär hybridbil med låg bränsleförbrukning och pålitlig prestanda.', '/assets/images/toyota-corolla-hybrid.jpg', 'Toyota', 'TOY-COR-HYB', 280000, '2024-07-15', 'Hybrid'),
-('Volvo XC60 B5', 'Mellanstor SUV med mildhybridteknik, säkerhet och komfort i toppklass.', '/assets/images/volvo-xc60.jpg', 'Volvo', 'VOL-XC60-B5', 520000, '2024-08-20', 'Hybrid'),
-('BMW 320i', 'Klassisk sedan med bensinmotor, sportig känsla och hög körglädje.', '/assets/images/bmw-320i.jpg', 'BMW', 'BMW-320I', 430000, '2024-09-10', 'Bensin'),
-('Volkswagen Golf TDI', 'Kompaktbil med dieselmotor, känd för sin driftsäkerhet och effektivitet.', '/assets/images/vw-golf-tdi.jpg', 'Volkswagen', 'VW-GOLF-TDI', 310000, '2024-10-18', 'Diesel'),
-('Audi A6 TFSI', 'Lyxig sedan med bensinmotor, avancerad teknik och premiumkomfort.', '/assets/images/audi-a6-tfsi.jpg', 'Audi', 'AUD-A6-TFSI', 600000, '2024-11-12', 'Bensin'),
-('Ford Kuga Hybrid', 'Praktisk SUV med hybridteknik, kombinerar effektivitet och flexibilitet.', '/assets/images/ford-kuga-hybrid.jpg', 'Ford', 'FOR-KUGA-HYB', 370000, '2024-12-01', 'Hybrid');
+('Toyota Corolla Hybrid', 'toyota-corolla-hybrid', 'Populär hybridbil med låg bränsleförbrukning och pålitlig prestanda.', '/assets/images/toyota-corolla-hybrid.jpg', 'Toyota', 'TOY-COR-HYB', 280000, '2024-07-15', 2),
+('Volvo XC60 B5', 'volvo-xc60-b5', 'Mellanstor SUV med mildhybridteknik, säkerhet och komfort i toppklass.', '/assets/images/volvo-xc60.jpg', 'Volvo', 'VOL-XC60-B5', 520000, '2024-08-20', 2),
+('Ford Kuga Hybrid', 'ford-kuga-hybrid', 'Praktisk SUV med hybridteknik, kombinerar effektivitet och flexibilitet.', '/assets/images/ford-kuga-hybrid.jpg', 'Ford', 'FOR-KUGA-HYB', 370000, '2024-12-01', 2),
 
+('BMW 320i', 'bmw-320i', 'Klassisk sedan med bensinmotor, sportig känsla och hög körglädje.', '/assets/images/bmw-320i.jpg', 'BMW', 'BMW-320I', 430000, '2024-09-10', 3),
+('Audi A6 TFSI', 'audi-a6-tfsi', 'Lyxig sedan med bensinmotor, avancerad teknik och premiumkomfort.', '/assets/images/audi-a6-tfsi.jpg', 'Audi', 'AUD-A6-TFSI', 600000, '2024-11-12', 3),
+
+('Volkswagen Golf TDI', 'volkswagen-golf-tdi', 'Kompaktbil med dieselmotor, känd för sin driftsäkerhet och effektivitet.', '/assets/images/vw-golf-tdi.jpg', 'Volkswagen', 'VW-GOLF-TDI', 310000, '2024-10-18', 4);
 
 
 
@@ -82,6 +95,13 @@ CREATE TABLE favorites (
     FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
 );
 
+
+ALTER TABLE categories ADD COLUMN slug TEXT UNIQUE;
+
+UPDATE categories SET slug = 'elbilar' WHERE name = 'Elbilar';
+UPDATE categories SET slug = 'hybrid' WHERE name = 'Hybrid';
+UPDATE categories SET slug = 'bensin' WHERE name = 'Bensin';
+UPDATE categories SET slug = 'diesel' WHERE name = 'Diesel';
 
 
 

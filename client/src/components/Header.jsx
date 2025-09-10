@@ -23,9 +23,11 @@ const Header = () => {
 
           </div>
           <div>
-            <FaHeart className="text-3xl"/>
-            <FaShoppingBasket className="text-3xl" />
-            <GiCash className="text-3xl" />
+          <Link to="/favorites"> <FaHeart className="text-3xl"/></Link> 
+
+          <Link to="/basket">  <FaShoppingBasket className="text-3xl" /> </Link> 
+
+           <Link to="/checkout"> <GiCash className="text-3xl" /> </Link> 
 
 
           </div>

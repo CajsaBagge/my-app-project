@@ -1,5 +1,7 @@
 import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import LikeButton from "../components/LikeButton";
 
 const CategoryPage = () => {
   const { categorySlug } = useParams();
@@ -24,6 +26,7 @@ const CategoryPage = () => {
             key={product.id} 
             className="border rounded-lg shadow p-4 flex flex-col items-center"
           >
+            <Link to={`/products/${product.slug}`} state={product}>
             <img 
               src={product.image_url} 
               alt={product.name} 
@@ -31,6 +34,10 @@ const CategoryPage = () => {
             />
             <h2 className="text-lg font-semibold">{product.name}</h2>
             <p className="text-gray-700">{product.price} kr</p>
+          </Link>
+
+           <LikeButton product={product} />
+
           </div>
         ))}
       </div>

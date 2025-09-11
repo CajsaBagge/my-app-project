@@ -3,6 +3,7 @@ import { createContext, useState, useContext } from "react";
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
+
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [user, setUser] = useState(null);
   const [error, setError] = useState(null);
@@ -55,7 +56,6 @@ export const AuthProvider = ({ children }) => {
     setIsLoggedIn(false);
     setUser(null);
   };
-
   return (
     <AuthContext.Provider value={{ isLoggedIn, user, error, register, login, logout }}>
       {children}

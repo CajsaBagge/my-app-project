@@ -4,6 +4,7 @@ const ProductContext = createContext();
 
 
 export const ProductProvider = ({ children }) => {
+  
   const [products, setProducts] = useState([]);
 
    useEffect(() => {

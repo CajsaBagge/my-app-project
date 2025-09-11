@@ -29,12 +29,14 @@ import { AuthProvider } from "./context/AuthContext";
 import { ProductProvider } from "./context/ProductContext";
 import { CartProvider } from "./context/CartContext";
 import { CategoryProvider } from "./context/CategoryContext";
+import { FavoritesProvider } from "./context/FavoritesContext";
 // Components
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
     <AuthProvider>
+      <FavoritesProvider>
       <CategoryProvider>
       <ProductProvider>
         <CartProvider>
@@ -71,6 +73,7 @@ function App() {
         </CartProvider>
       </ProductProvider>
       </CategoryProvider>
+      </FavoritesProvider>
     </AuthProvider>
   );
 }

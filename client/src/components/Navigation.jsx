@@ -10,6 +10,9 @@ const Navigation = () => {
         <li>
           <Link to="/news">Nyheter</Link>
         </li>
+         <li>
+          <Link to="/favorites">Favoriter</Link>
+        </li>
         {categories.map((category) => (
           <li key={category.id}>
             <Link to={`/categories/${category.slug}`}>{category.name}</Link>

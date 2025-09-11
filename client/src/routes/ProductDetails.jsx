@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useProducts } from "../context/ProductContext";
+import LikeButton from "../components/LikeButton";
 
 const ProductDetails = () => {
   const { slug } = useParams();          // fångar slug från URL
@@ -25,8 +26,12 @@ const ProductDetails = () => {
       <p className="text-gray-600 mb-4">{product.brand}</p>
       <p className="text-lg font-semibold text-pink-600 mb-6">{product.price} SEK</p>
       <p className="text-gray-700">{product.description}</p>
+      
+     <LikeButton product={product} />
     </div>
   );
 };
 
 export default ProductDetails;
+
+

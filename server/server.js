@@ -150,9 +150,63 @@ app.get("/api/order_lines/:order_id", (req, res) => {
   res.json(orderLines);
 });
 
+// ======================
+// FAVORITE
+// ======================
+
+app.get("/api/favorites/:customerId", (req, res) => {
+  const customerId = req.params.customerId;
+
+  const favorites = db.prepare(`
+    SELECT p.* 
+    FROM favorites f
+    JOIN products p ON f.product_id = p.id
+    WHERE f.customer_id = ?
+  `).all(customerId);
+
+  res.json(favorites);
+});
 
 
+app.post("/api/favorites", (req, res) => {
+  
+  const { customerId, productId } = req.body;
 
+  try {
+   
+    const stmt = db.prepare(`
+      INSERT OR IGNORE INTO favorites (customer_id, product_id)
+      VALUES (?, ?)
+    `);
+    stmt.run(customerId, productId);
+
+   
+    const product = db.prepare("SELECT * FROM products WHERE id = ?").get(productId);
+
+    res.status(201).json(product); 
+  } catch (error) {
+    console.error("Fel vid tillägg av favorit:", error);
+    res.status(500).json({ error: "Något gick fel" });
+  }
+});
+
+app.delete("/api/favorites", (req, res) => {
+  const { customerId, productId } = req.body;
+
+  try {
+    
+    const stmt = db.prepare(`
+      DELETE FROM favorites
+      WHERE customer_id = ? AND product_id = ?
+    `);
+    stmt.run(customerId, productId);
+
+    res.json({ productId }); 
+  } catch (error) {
+    console.error("Fel vid borttagning av favorit:", error);
+    res.status(500).json({ error: "Något gick fel" });
+  }
+});
 
 app.listen(port, () => {
   console.log(`Server is running on ${port}`);

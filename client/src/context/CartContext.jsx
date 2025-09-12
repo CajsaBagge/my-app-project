@@ -31,9 +31,24 @@ export const CartProvider = ({ children }) => {
     0
   );
 
+const updateQuantity = (productId, newQuantity) => {
+  setCart(prevCart => {
+    if (newQuantity === 0) {
+      
+      return prevCart.filter(item => item.id !== productId);
+    }
+
+    
+    return prevCart.map(item => 
+      item.id === productId ? { ...item, quantity: newQuantity } : item
+    );
+  });
+};
+
+
   return (
     <CartContext.Provider
-      value={{ cart, addToCart, removeFromCart, clearCart, totalPrice }}
+      value={{ cart, addToCart, removeFromCart, clearCart, totalPrice, updateQuantity }}
     >
       {children}
     </CartContext.Provider>

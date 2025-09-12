@@ -3,9 +3,16 @@ import Headerpic from "/assets/images/hjalmar&evert.png"
 import { FaHeart } from "react-icons/fa";
 import { FaShoppingBasket } from "react-icons/fa";
 import { GiCash } from "react-icons/gi";
+import { useCart } from "../context/CartContext";
 
 
 const Header = () => {
+
+  const { cart } = useCart();
+
+  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+
   return (
     <>
       <header className="">
@@ -23,11 +30,18 @@ const Header = () => {
 
           </div>
           <div>
-          <Link to="/favorites"> <FaHeart className="text-3xl"/></Link> 
+            <Link to="/favorites"> <FaHeart className="text-3xl" /></Link>
 
-          <Link to="/basket">  <FaShoppingBasket className="text-3xl" /> </Link> 
+            <Link to="/basket" className="relative">
+              <FaShoppingBasket className="text-3xl" />
+              {totalItems > 0 && (
+                <span className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full text-xs px-2">
+                  {totalItems}
+                </span>
+              )}
+            </Link>
 
-           <Link to="/checkout"> <GiCash className="text-3xl" /> </Link> 
+            <Link to="/checkout"> <GiCash className="text-3xl" /> </Link>
 
 
           </div>

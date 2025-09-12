@@ -2,6 +2,7 @@ import { useProducts } from "../context/ProductContext";
 import { Link } from "react-router-dom";
 import { isNewProduct } from "../utils/dateUtils";
 import LikeButton from "./LikeButton";
+import AddToCartButton from "./AddToCartButton";
 
 const ProductList = () => {
 
@@ -38,6 +39,7 @@ const ProductList = () => {
           </Link>
           <div>
             <LikeButton product={product} />
+            <AddToCartButton product = {product} />
           </div>
         </div>
       ))}

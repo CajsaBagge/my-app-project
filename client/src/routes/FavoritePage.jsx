@@ -1,6 +1,7 @@
 import { useFavorites } from "../context/FavoritesContext";
 import { Link } from "react-router-dom";
 import LikeButton from "../components/LikeButton";
+import AddToCartButton from "../components/AddToCartButton";
 
 const FavoritePage = () => {
 
@@ -27,6 +28,7 @@ const FavoritePage = () => {
 
             </div>
             <LikeButton product={product} />
+             <AddToCartButton product = {product} />
           </div>
         ))}
       </div>

@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import LikeButton from "../components/LikeButton";
+import AddToCartButton from "../components/AddToCartButton";
 
 const CategoryPage = () => {
   const { categorySlug } = useParams();
@@ -37,6 +38,7 @@ const CategoryPage = () => {
           </Link>
 
            <LikeButton product={product} />
+            <AddToCartButton product = {product} />
 
           </div>
         ))}

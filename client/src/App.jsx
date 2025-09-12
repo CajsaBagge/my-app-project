@@ -50,13 +50,13 @@ function App() {
               <Route path="/news" element={<NewsPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
+              <Route path="/basket" element={<BasketPage />} />
             </Route>
 
             {/* Protected sidor (kräver inloggning) */}
             <Route element={<ProtectedRoute />}>
               <Route element={<DefaultLayout />}>
                 <Route path="/favorites" element={<FavoritePage />} />
-                <Route path="/basket" element={<BasketPage />} />
                 <Route path="/checkout" element={<CheckoutPage />} />
                 <Route path="/order/confirmation" element={<OrderPage />} />
               </Route>

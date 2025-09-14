@@ -137,6 +137,49 @@ app.get("/api/orders/:id", (req, res) => {
   res.json(order);
 });
 
+app.post("/api/orders", (req, res) => {
+  const { orderDate, totalAmount, customerId, orderLines } = req.body;
+
+  
+  if (!orderLines || orderLines.length === 0) {
+    return res.status(400).json({ error: "Varukorgen är tom." });
+  }
+
+  try {
+   
+    const insertOrder = db.prepare(`
+      INSERT INTO orders (order_date, total_amount, customer_id)
+      VALUES (?, ?, ?)
+    `);
+
+    const insertOrderLine = db.prepare(`
+      INSERT INTO order_lines (order_id, product_id, quantity)
+      VALUES (?, ?, ?)
+    `);
+
+   
+    const createOrderTransaction = db.transaction((orderLines, customerId, totalAmount) => {
+      const orderResult = insertOrder.run(orderDate, totalAmount, customerId);
+      const orderId = orderResult.lastInsertRowid;
+
+      orderLines.forEach(item => {
+        insertOrderLine.run(orderId, item.productId, item.quantity);
+      });
+
+      return orderId;
+    });
+
+    
+    const orderId = createOrderTransaction(orderLines, customerId, totalAmount);
+
+   
+    res.status(201).json({ createdId: orderId });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Något gick fel vid skapande av order." });
+  }
+});
+
 // ======================
 // ORDER_LINES
 // ======================

@@ -1,11 +1,12 @@
 import { useParams } from "react-router-dom";
 import { useProducts } from "../context/ProductContext";
 import LikeButton from "../components/LikeButton";
+import AddToCartButton from "../components/AddToCartButton";
 
 const ProductDetails = () => {
-  const { slug } = useParams();          // fångar slug från URL
-  const { products } = useProducts();    // hämtar alla produkter från context
-  const product = products.find(p => p.slug === slug); // hitta rätt produkt
+  const { slug } = useParams();          
+  const { products } = useProducts();    
+  const product = products.find(p => p.slug === slug);
 
   if (!product) {
     return (
@@ -28,6 +29,7 @@ const ProductDetails = () => {
       <p className="text-gray-700">{product.description}</p>
       
      <LikeButton product={product} />
+     <AddToCartButton product = {product} />
     </div>
   );
 };

@@ -1,5 +1,7 @@
 import { useCart } from "../context/CartContext";
 import CartItemsList from "../components/CartItemsList";
+import { Link } from "react-router-dom";
+
 
 
 const BasketPage = () => {
@@ -11,6 +13,10 @@ const BasketPage = () => {
     <>
 
     <CartItemsList cart={cart} removeFromCart={removeFromCart} updateQuantity={updateQuantity}/>
+
+    <Link to="/checkout">
+    <p className="border-2 border-black w-60 bg-orange-300">Till kassan </p>
+    </Link>
 
 
 

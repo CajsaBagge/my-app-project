@@ -1,5 +1,5 @@
 import { useAuth } from "../context/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -13,6 +13,9 @@ const LoginPage = () => {
     password: ""
   });
 
+const location = useLocation();
+const redirectTo = location.state?.from || "/";
+
   const handleChange = (e) => {
 
     const { name, value } = e.target;
@@ -25,7 +28,7 @@ const LoginPage = () => {
 
     try {
       await login(form.email, form.password);
-      navigate("/"); // skicka till home efter login
+      navigate(redirectTo);
     } catch (err) {
       console.error("Login misslyckades:", err.message);
     }

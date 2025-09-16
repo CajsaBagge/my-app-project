@@ -1,22 +1,35 @@
-import { Link } from "react-router-dom";
+import { Link} from "react-router-dom";
 import Headerpic from "/assets/images/hjalmar&evert.png"
 import { FaHeart } from "react-icons/fa";
 import { FaShoppingBasket } from "react-icons/fa";
 import { GiCash } from "react-icons/gi";
 import { useCart } from "../context/CartContext";
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+
 
 
 const Header = () => {
+
+  const [searchTerm, setSearchTerm] = useState("");
+  
+  const navigate = useNavigate();
 
   const { cart } = useCart();
 
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 
+ const handleSearchSubmit = (e) => {
+  e.preventDefault();
+  if (!searchTerm.trim()) return;
+  navigate(`/search?query=${searchTerm}`);
+};
+
 
   return (
     <>
       <header className="">
-
+        
         <Link to="/">
           <img src={Headerpic}
             alt="Headern"
@@ -26,7 +39,13 @@ const Header = () => {
         <div>
 
           <div>
-            <input type="text" className="rounded-xl" />
+            <form onSubmit={handleSearchSubmit} >
+            <input type="text"
+            value={searchTerm} 
+            onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="Sök produkt"
+            />
+            </form>
 
           </div>
           <div>

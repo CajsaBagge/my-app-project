@@ -25,11 +25,28 @@ app.use(express.json());
 // PRODUCTS
 // ======================
 app.get("/api/products", (req, res) => {
-  const products = db.prepare(`
-    SELECT p.*, c.name AS category_name
-    FROM products p
-    LEFT JOIN categories c ON p.category_id = c.id
-  `).all();
+  const search = req.query.search;
+
+  let products;
+
+  if (search) {
+    // Filtrera på namn eller brand med LIKE
+    products = db.prepare(`
+      SELECT p.*, c.name AS category_name
+      FROM products p
+      LEFT JOIN categories c ON p.category_id = c.id
+      WHERE LOWER(p.name) LIKE '%' || LOWER(?) || '%'
+         OR LOWER(p.brand) LIKE '%' || LOWER(?) || '%'
+    `).all(search, search);
+  } else {
+    // Hämta alla produkter om ingen search-parameter finns
+    products = db.prepare(`
+      SELECT p.*, c.name AS category_name
+      FROM products p
+      LEFT JOIN categories c ON p.category_id = c.id
+    `).all();
+  }
+
   res.json(products);
 });
 

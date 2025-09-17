@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { useProducts } from "../../context/ProductContext";
 
 const AdminAddProducts = () => {
+  const { fetchProducts } = useProducts(); // Hämtar funktionen från context
   const [formData, setFormData] = useState({
     name: "",
     description: "",
@@ -14,6 +17,7 @@ const AdminAddProducts = () => {
 
   const [imageFile, setImageFile] = useState(null);
   const [categories, setCategories] = useState([]);
+  const navigate = useNavigate();
 
   // Hämta kategorier
   useEffect(() => {
@@ -38,9 +42,8 @@ const AdminAddProducts = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Skapa FormData
     const formDataToSend = new FormData();
-    formDataToSend.append("image", imageFile);
+    if (imageFile) formDataToSend.append("image", imageFile);
     for (let key in formData) {
       formDataToSend.append(key, formData[key]);
     }
@@ -52,10 +55,11 @@ const AdminAddProducts = () => {
       });
 
       if (resp.ok) {
-        alert("Produkt sparad");
-        window.location.href = "/admin/products";
+        await fetchProducts(); // Uppdatera product-listan i context
+        navigate("/admin/products"); // Navigera utan att refresha sidan
       } else {
-        console.error("Misslyckades med att lägga till produkt");
+        const errorData = await resp.json();
+        console.error("Misslyckades med att lägga till produkt:", errorData);
       }
     } catch (error) {
       console.error("Fel vid submit:", error);

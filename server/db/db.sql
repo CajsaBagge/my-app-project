@@ -112,3 +112,7 @@ UPDATE products
 SET image_url = 'http://localhost:8000' || image_url
 WHERE image_url LIKE '/assets/%';
 
+
+/*Lägger till bild kolumn i min tabell*/
+ALTER TABLE categories ADD COLUMN image_url TEXT;
+

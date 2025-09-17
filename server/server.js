@@ -16,6 +16,18 @@ const storage = multer.diskStorage({
 });
 const upload = multer({ storage });
 
+const categoryStorage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, "./public/assets/images/categories");
+  },
+  filename: (req, file, cb) => {
+    const uniqueSuffix = Date.now() + path.extname(file.originalname);
+    cb(null, `${req.body.name}-${uniqueSuffix}`);
+  },
+});
+const categoryUpload = multer({ storage: categoryStorage });
+
+
 function slugify(text) {
   return text
     .toString()
@@ -140,6 +152,46 @@ app.get("/api/categories", (req, res) => {
   const categories = db.prepare("SELECT * FROM categories").all();
   res.json(categories);
 });
+
+app.post("/api/categories", categoryUpload.single("image"), (req, res) => {
+  try {
+    const { name } = req.body;
+    const slug = slugify(name); 
+
+    const image_url = req.file
+      ? `${req.protocol}://${req.get("host")}/assets/images/categories/${req.file.filename}`
+      : null;
+
+    const stmt = db.prepare(`
+      INSERT INTO categories (name, slug, image_url)
+      VALUES (?, ?, ?)
+    `);
+    const result = stmt.run(name, slug, image_url);
+
+    res.status(201).json({ message: "Kategori skapad", categoryId: result.lastInsertRowid });
+  } catch (error) {
+    console.error("Fel vid skapande av kategori:", error);
+    res.status(500).json({ error: "Något gick fel vid skapande av kategori" });
+  }
+});
+
+app.delete("/api/categories/:id", (req, res) => {
+  try {
+    const { id } = req.params;
+    const stmt = db.prepare("DELETE FROM categories WHERE id = ?");
+    const result = stmt.run(id);
+
+    if (result.changes === 0) {
+      return res.status(404).json({ error: "Kategorin hittades inte" });
+    }
+
+    res.json({ message: "Kategori raderad", deletedId: id });
+  } catch (error) {
+    console.error("Fel vid radering av kategori:", error);
+    res.status(500).json({ error: "Något gick fel" });
+  }
+});
+
 
 // ======================
 // CUSTOMERS

@@ -35,6 +35,12 @@ const AdminProducts = () => {
           ))}
         </tbody>
       </table>
+
+         <Link to="/admin/categories">
+        <button className="bg-yellow-900 p-2 rounded">
+          Gå till kategorier
+        </button>
+      </Link>
     </div>
   );
 };

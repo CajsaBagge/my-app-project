@@ -1,6 +1,20 @@
 import express from "express";
 import Database from "better-sqlite3";
 import { v4 as uuidv4 } from "uuid";
+import multer from "multer";
+import path from "path";
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, "./public/assets/images/");
+  },
+  filename: (req, file, cb) => {
+    // Lägg till timestamp för unik filnamn
+    const uniqueSuffix = Date.now() + path.extname(file.originalname);
+    cb(null, file.fieldname + "-" + uniqueSuffix);
+  },
+});
+const upload = multer({ storage });
 
 function slugify(text) {
   return text
@@ -18,6 +32,10 @@ const db = new Database('./db/mydatabase.db', {
 
 const app = express();
 const port = 8000;
+
+app.use("/assets", express.static("public/assets"));
+
+
 
 app.use(express.json());
 
@@ -61,6 +79,48 @@ app.get("/api/products/:slug", (req, res) => {
   res.json(product);
 });
 
+app.delete("/api/products/:id", (req, res) => {
+  const { id } = req.params;
+
+  try {
+    const stmt = db.prepare("DELETE FROM products WHERE id = ?");
+    const result = stmt.run(id);
+
+    if (result.changes === 0) {
+      return res.status(404).json({ error: "Produkten hittades inte" });
+    }
+
+    res.json({ message: "Produkten raderad", deletedId: id });
+  } catch (error) {
+    console.error("Fel vid radering:", error);
+    res.status(500).json({ error: "Något gick fel på servern" });
+  }
+});
+
+app.post("/api/products", upload.single("image"), (req, res) => {
+  try {
+    const { name, description, brand, sku, price, publish_date, category_id } = req.body;
+   const image_url = req.file 
+  ? `${req.protocol}://${req.get("host")}/assets/images/${req.file.filename}` 
+  : null;
+    const slug = slugify(name);
+
+    const stmt = db.prepare(`
+      INSERT INTO products (name, description, image_url, brand, sku, price, publish_date, category_id, slug)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `);
+
+    const result = stmt.run(name, description, image_url, brand, sku, price, publish_date, category_id, slug);
+
+    res.status(201).json({ message: "Produkt skapad", productId: result.lastInsertRowid });
+  } catch (error) {
+    console.error("Fel vid skapande av produkt:", error);
+    res.status(500).json({ error: "Något gick fel vid skapande av produkt" });
+  }
+});
+
+
+
 // ======================
 // CATEGORIES
 // ======================
@@ -80,7 +140,6 @@ app.get("/api/categories", (req, res) => {
   const categories = db.prepare("SELECT * FROM categories").all();
   res.json(categories);
 });
-
 
 // ======================
 // CUSTOMERS
@@ -292,10 +351,6 @@ app.post("/api/admin/login", (req, res) => {
     res.status(500).json({ error: "Något gick fel på servern" });
   }
 });
-
-
-
-
 
 app.listen(port, () => {
   console.log(`Server is running on ${port}`);

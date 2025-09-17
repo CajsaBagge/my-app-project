@@ -107,3 +107,8 @@ UPDATE categories SET slug = 'diesel' WHERE name = 'Diesel';
 
 ALTER TABLE customers ADD COLUMN admin INTEGER DEFAULT 0;
 
+/*Gör så att man kan nå bilderna i backend*/
+UPDATE products
+SET image_url = 'http://localhost:8000' || image_url
+WHERE image_url LIKE '/assets/%';
+

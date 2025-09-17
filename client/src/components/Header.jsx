@@ -1,5 +1,5 @@
 import { Link} from "react-router-dom";
-import Headerpic from "/assets/images/hjalmar&evert.png"
+import Headerpic from "../../../server/public/assets/images/hjalmar&evert.png"
 import { FaHeart } from "react-icons/fa";
 import { FaShoppingBasket } from "react-icons/fa";
 import { GiCash } from "react-icons/gi";

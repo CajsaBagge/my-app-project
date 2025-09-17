@@ -1,10 +1,28 @@
+import { Outlet } from "react-router-dom";
 const AdminLayout = () => {
   return (
-    <>
-    <header>
-      <h1 className="bg-red-300">Hejsan</h1>
-    </header>
-    </>
+     <div>
+      <header>
+
+        <h1 className="bg-pink-400">
+          Hejsan  
+        </h1>
+       
+      </header>
+      <main>
+        <Outlet />
+      </main>
+
+      <footer>
+       
+      </footer>
+
+    </div>
   );
 }
 export default AdminLayout;
+
+
+
+
+

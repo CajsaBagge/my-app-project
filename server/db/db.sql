@@ -105,5 +105,5 @@ UPDATE categories SET slug = 'diesel' WHERE name = 'Diesel';
 
 
 
-
+ALTER TABLE customers ADD COLUMN admin INTEGER DEFAULT 0;
 

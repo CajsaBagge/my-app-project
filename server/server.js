@@ -157,13 +157,13 @@ app.get("/api/orders/:id", (req, res) => {
 app.post("/api/orders", (req, res) => {
   const { orderDate, totalAmount, customerId, orderLines } = req.body;
 
-  
+
   if (!orderLines || orderLines.length === 0) {
     return res.status(400).json({ error: "Varukorgen är tom." });
   }
 
   try {
-   
+
     const insertOrder = db.prepare(`
       INSERT INTO orders (order_date, total_amount, customer_id)
       VALUES (?, ?, ?)
@@ -174,7 +174,7 @@ app.post("/api/orders", (req, res) => {
       VALUES (?, ?, ?)
     `);
 
-   
+
     const createOrderTransaction = db.transaction((orderLines, customerId, totalAmount) => {
       const orderResult = insertOrder.run(orderDate, totalAmount, customerId);
       const orderId = orderResult.lastInsertRowid;
@@ -186,10 +186,10 @@ app.post("/api/orders", (req, res) => {
       return orderId;
     });
 
-    
+
     const orderId = createOrderTransaction(orderLines, customerId, totalAmount);
 
-   
+
     res.status(201).json({ createdId: orderId });
   } catch (error) {
     console.error(error);
@@ -229,21 +229,21 @@ app.get("/api/favorites/:customerId", (req, res) => {
 
 
 app.post("/api/favorites", (req, res) => {
-  
+
   const { customerId, productId } = req.body;
 
   try {
-   
+
     const stmt = db.prepare(`
       INSERT OR IGNORE INTO favorites (customer_id, product_id)
       VALUES (?, ?)
     `);
     stmt.run(customerId, productId);
 
-   
+
     const product = db.prepare("SELECT * FROM products WHERE id = ?").get(productId);
 
-    res.status(201).json(product); 
+    res.status(201).json(product);
   } catch (error) {
     console.error("Fel vid tillägg av favorit:", error);
     res.status(500).json({ error: "Något gick fel" });
@@ -254,19 +254,48 @@ app.delete("/api/favorites", (req, res) => {
   const { customerId, productId } = req.body;
 
   try {
-    
+
     const stmt = db.prepare(`
       DELETE FROM favorites
       WHERE customer_id = ? AND product_id = ?
     `);
     stmt.run(customerId, productId);
 
-    res.json({ productId }); 
+    res.json({ productId });
   } catch (error) {
     console.error("Fel vid borttagning av favorit:", error);
     res.status(500).json({ error: "Något gick fel" });
   }
 });
+
+// ======================
+// ADMIN
+// ======================
+app.post("/api/admin/login", (req, res) => {
+  const { email, password } = req.body;
+
+  try {
+    // Hämta användaren
+    const user = db.prepare("SELECT * FROM customers WHERE email = ?").get(email);
+
+    if (!user) return res.status(400).json({ error: "Felaktigt email" });
+    if (user.password !== password) return res.status(400).json({ error: "Felaktigt lösenord" });
+
+    // Extra check: är användaren admin?
+    if (user.admin !== 1) {
+      return res.status(403).json({ error: "Åtkomst nekad: du är inte admin" });
+    }
+
+    res.json({ message: "Admin login lyckades", user });
+  } catch (error) {
+    console.error("Admin login error:", error);
+    res.status(500).json({ error: "Något gick fel på servern" });
+  }
+});
+
+
+
+
 
 app.listen(port, () => {
   console.log(`Server is running on ${port}`);

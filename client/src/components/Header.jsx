@@ -23,6 +23,7 @@ const Header = () => {
   e.preventDefault();
   if (!searchTerm.trim()) return;
   navigate(`/search?query=${searchTerm}`);
+  setSearchTerm("");
 };
 
 

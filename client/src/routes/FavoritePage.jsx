@@ -12,7 +12,7 @@ const FavoritePage = () => {
         Mina Favoriter
       </h1>
 
-      <ProductGrid products={favorites} />;
+      <ProductGrid products={favorites} />
     </div>
   )
 

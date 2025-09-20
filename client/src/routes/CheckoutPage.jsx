@@ -9,18 +9,16 @@ const CheckoutPage = () => {
   const navigate = useNavigate();
 
   const handleBuy = async () => {
-    
- if (!user) {
-  const confirmed = window.confirm(
-    "Du måste vara inloggad för att kunna beställa en order. Vill du gå till login-sidan?"
-  );
-  if (confirmed) {
-    navigate("/login", { state: { from: "/checkout" } });
-  }
-  return;
-}
+    if (!user) {
+      const confirmed = window.confirm(
+        "Du måste vara inloggad för att kunna beställa en order. Vill du gå till login-sidan?"
+      );
+      if (confirmed) {
+        navigate("/login", { state: { from: "/checkout" } });
+      }
+      return;
+    }
 
-    
     const orderData = {
       orderDate: new Date().toISOString().split("T")[0],
       totalAmount: cart.reduce((sum, item) => sum + item.price * item.quantity, 0),
@@ -31,7 +29,6 @@ const CheckoutPage = () => {
       }))
     };
 
-    
     try {
       const res = await fetch("/api/orders", {
         method: "POST",
@@ -39,18 +36,18 @@ const CheckoutPage = () => {
         body: JSON.stringify(orderData)
       });
 
-      const data = await res.json();
-
       if (!res.ok) {
         alert("Något gick fel med beställningen.");
         return;
       }
 
-      
+      // Spara en kopia av varukorgen innan du tömmer den
+      const purchasedItems = [...cart];
+
       clearCart();
 
-      
-      navigate("/order/confirmation", { state: { orderId: data.createdId } });
+      // Navigera till OrderPage med kundnamn och köpta produkter
+      navigate("/order/confirmation", { state: { customerName: user.firstname, items: purchasedItems } });
 
     } catch (error) {
       console.error("Fel vid beställning:", error);
@@ -58,21 +55,24 @@ const CheckoutPage = () => {
     }
   };
 
- return (
-  <>
+  return (
+    <>
+      <CartItemsList 
+        cart={cart} 
+        removeFromCart={removeFromCart} 
+        updateQuantity={updateQuantity} 
+      />
 
-  <CartItemsList cart={cart} removeFromCart={removeFromCart} updateQuantity={updateQuantity}/>
-
-     <div>
-            <button
-              onClick={handleBuy}
-              className="bg-black text-white py-2 px-4 rounded-md"
-            >
-              Köp
-            </button>
-          </div>
-
-  </>
- );
+      <div className="text-center flex items-center justify-center mt-10">
+        <button
+          onClick={handleBuy}
+          className="flex items-center justify-center gap-2 w-60 px-6 py-3 rounded-lg font-semibold text-white bg-purple-600 hover:bg-purple-700 shadow-md transition duration-300"
+        >
+          Köp
+        </button>
+      </div>
+    </>
+  );
 }
+
 export default CheckoutPage;

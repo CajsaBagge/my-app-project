@@ -36,18 +36,65 @@ const redirectTo = location.state?.from || "/";
 
   return (
 
-    <div>
-    <form onSubmit={handleLogin}>
-      <input name="email" value={form.email} onChange={handleChange} placeholder="Email" />
-      <input name="password" type="password" value={form.password} onChange={handleChange} placeholder="Lösenord" />
-      <button type="submit">Logga in</button>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-    </form>
+    <div className="flex justify-center items-start min-h-screen bg-gray-50 px-4 sm:mt-10">
+  <div className="w-full max-w-md bg-white shadow-lg rounded-xl p-8 mt-20">
+        <h1 className="text-2xl font-bold text-center text-gray-800 mb-6">
+          Logga in
+        </h1>
 
-    <Link to="/register">
-    <p>Skapa konto </p>
-    </Link>
+        <form onSubmit={handleLogin} className="space-y-5">
+          <div>
+            <label className="block text-sm font-medium text-gray-600 mb-1">
+              Email
+            </label>
+            <input
+              name="email"
+              type="email"
+              value={form.email}
+              onChange={handleChange}
+              placeholder="Din email"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+            />
+          </div>
 
+          <div>
+            <label className="block text-sm font-medium text-gray-600 mb-1">
+              Lösenord
+            </label>
+            <input
+              name="password"
+              type="password"
+              value={form.password}
+              onChange={handleChange}
+              placeholder="Ditt lösenord"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+            />
+          </div>
+
+          {error && (
+            <p className="text-red-500 text-sm font-medium text-center">
+              {error}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            className="w-full py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold transition duration-200"
+          >
+            Logga in
+          </button>
+        </form>
+
+        <p className="text-sm text-gray-600 text-center mt-6">
+          Har du inget konto?{" "}
+          <Link
+            to="/register"
+            className="text-purple-600 font-medium hover:underline"
+          >
+            Skapa konto
+          </Link>
+        </p>
+      </div>
     </div>
 
 

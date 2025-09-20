@@ -11,7 +11,7 @@ const NewsPage = () => {
       <h1 className="text-2xl font-bold mb-4 text-center">
         Nyheter
       </h1>
-      <ProductGrid products={newProducts} />;
+      <ProductGrid products={newProducts} />
     </div>
   )
 };

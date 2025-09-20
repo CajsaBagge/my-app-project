@@ -1,26 +1,23 @@
+import { useState } from "react";
+import Sidebar from "../components/Admin/Sidebar";
 import { Outlet } from "react-router-dom";
-const AdminLayout = () => {
-  return (
-     <div>
-      <header>
 
-        <h1 className="bg-pink-400">
-          Hejsan  
-        </h1>
-       
-      </header>
-      <main>
+const AdminLayout = () => {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+
+  return (
+    <div className="flex h-screen bg-gray-100">
+      <Sidebar isOpen={isSidebarOpen} toggle={() => setIsSidebarOpen(!isSidebarOpen)} />
+
+      <main className="flex-1 overflow-auto p-6">
         <Outlet />
       </main>
-
-      <footer>
-       
-      </footer>
-
     </div>
   );
-}
+};
+
 export default AdminLayout;
+
 
 
 

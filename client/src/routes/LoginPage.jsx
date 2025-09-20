@@ -1,31 +1,25 @@
 import { useAuth } from "../context/AuthContext";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useState } from "react";
-import { Link } from "react-router-dom";
 
 const LoginPage = () => {
-
-  const { login, error } = useAuth();
+  const { isLoggedIn, user, login, logout, error } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const redirectTo = location.state?.from || "/";
 
   const [form, setForm] = useState({
     email: "",
     password: ""
   });
 
-const location = useLocation();
-const redirectTo = location.state?.from || "/";
-
   const handleChange = (e) => {
-
     const { name, value } = e.target;
-
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleLogin = async (e) => {
     e.preventDefault();
-
     try {
       await login(form.email, form.password);
       navigate(redirectTo);
@@ -34,10 +28,31 @@ const redirectTo = location.state?.from || "/";
     }
   };
 
-  return (
+  const handleLogout = () => {
+    logout();
+    navigate("/"); // Navigera till startsidan efter logout
+  };
 
+  // Om användaren redan är inloggad
+  if (isLoggedIn) {
+    return (
+      <div className="flex flex-col items-center mt-20 mb-48 px-4">
+        <h2 className="text-2xl font-bold mb-4">Hej, {user.firstname}!</h2>
+        <p className="mb-4">Du är redan inloggad.</p>
+        <button
+          onClick={handleLogout}
+          className="px-6 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition"
+        >
+          Logga ut
+        </button>
+      </div>
+    );
+  }
+
+  // Om användaren inte är inloggad, visa login-formulär
+  return (
     <div className="flex justify-center items-start min-h-screen bg-gray-50 px-4 sm:mt-10">
-  <div className="w-full max-w-md bg-white shadow-lg rounded-xl p-8 mt-20">
+      <div className="w-full max-w-md bg-white shadow-lg rounded-xl p-8 mt-20">
         <h1 className="text-2xl font-bold text-center text-gray-800 mb-6">
           Logga in
         </h1>
@@ -96,8 +111,6 @@ const redirectTo = location.state?.from || "/";
         </p>
       </div>
     </div>
-
-
   );
 };
 

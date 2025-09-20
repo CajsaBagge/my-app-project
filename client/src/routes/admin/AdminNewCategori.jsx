@@ -6,7 +6,7 @@ const AdminNewCategory = () => {
   const [name, setName] = useState("");
   const [image, setImage] = useState(null);
   const navigate = useNavigate();
-  const { addCategory } = useCategories(); // Hämta funktionen från context
+  const { addCategory } = useCategories();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -18,40 +18,45 @@ const AdminNewCategory = () => {
     if (image) formData.append("image", image);
 
     try {
-      await addCategory(formData); // Lägg till kategori via context
-      navigate("/admin/categories"); // Navigera utan att ladda om sidan
+      await addCategory(formData);
+      navigate("/admin/categories");
     } catch (err) {
       console.error("Error:", err);
     }
   };
 
   return (
-    <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded shadow">
-      <h1 className="text-2xl font-bold mb-4">Ny kategori</h1>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <div>
-          <label className="block mb-1">Kategori namn</label>
+    <div className="min-h-screen bg-gray-100 flex justify-center items-start py-10">
+      <form
+        onSubmit={handleSubmit}
+        className="w-full max-w-2xl bg-white p-8 rounded-xl shadow-md space-y-6"
+      >
+        <h1 className="text-3xl font-bold text-gray-800 text-center mb-6">
+          Ny kategori
+        </h1>
+
+        <div className="flex flex-col gap-4">
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            placeholder="Kategori namn"
             maxLength={25}
             required
-            className="border p-2 w-full rounded"
+            className="p-3 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-400"
           />
-        </div>
-        <div>
-          <label className="block mb-1">Bild (valfritt)</label>
+
           <input
             type="file"
             accept="image/*"
             onChange={(e) => setImage(e.target.files[0])}
-            className="border p-2 w-full rounded"
+            className="p-2 border rounded-md"
           />
         </div>
+
         <button
           type="submit"
-          className="bg-blue-500 text-white p-2 rounded"
+          className="bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-lg shadow-md w-full font-semibold transition"
         >
           Lägg till kategori
         </button>

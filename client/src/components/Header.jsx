@@ -2,10 +2,10 @@ import { Link } from "react-router-dom";
 import Headerpic from "../../../server/public/assets/images/hjalmar&evert.png"
 import { FaHeart } from "react-icons/fa";
 import { FaShoppingBasket, FaBars} from "react-icons/fa";
-import { GiCash } from "react-icons/gi";
 import { useCart } from "../context/CartContext";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { FaRegUserCircle } from "react-icons/fa";
 
 
 
@@ -59,9 +59,12 @@ const Header = ({ setMenuOpen }) => {
               </span>
             )}
           </Link>
-          <Link to="/checkout">
-            <GiCash className="text-3xl" />
+
+
+          <Link to="/login">
+            <FaRegUserCircle className="text-3xl" />
           </Link>
+
             <button
           className="sm:hidden text-3xl"
           onClick={() => setMenuOpen(prev => !prev)}

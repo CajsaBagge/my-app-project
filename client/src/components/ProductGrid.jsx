@@ -4,32 +4,57 @@ import AddToCartButton from "./AddToCartButton";
 
 const ProductGrid = ({ products }) => {
   if (!products || products.length === 0) {
-    return <p className="text-center mt-10">Inga produkter hittades.</p>;
+    return <p className="text-center mt-10 text-gray-700">Inga produkter hittades.</p>;
   }
 
   return (
- <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mt-12 gap-4 mx-2">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mt-12 gap-6 px-4 lg:px-16">
       {products.map(product => (
-        <div key={product.id} className="bg-white rounded-lg shadow-md overflow-hidden relative">
+        <div
+          key={product.id}
+          className="relative border border-gray-200 rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 bg-white flex flex-col"
+        >
+          
           {product.isNew && (
-            <div className="absolute top-2 left-2 bg-purple-500 text-white px-2 py-1 rounded-lg text-sm">
-              Nyheter!
-            </div>
+           <div className="absolute top-3 left-3 z-10 px-4 py-1 rounded-full text-sm font-semibold
+                  bg-gradient-to-r from-purple-500 to-purple-400 text-white shadow-md
+                  backdrop-blur-sm">
+    Nyhet!
+  </div>
           )}
-          <Link to={`/products/${product.slug}`} state={product}>
-            <img src={product.image_url} alt={product.name} className="w-full max-w-xl h-auto p-2" />
-            <div className="flex justify-between m-2">
-              <p>{product.brand}</p>
-              <p>{product.price} SEK</p>
+
+          <Link to={`/products/${product.slug}`} state={product} className="flex-1">
+            {/* Bild */}
+            <div className="relative w-full h-64 overflow-hidden rounded-t-xl">
+              <img
+                src={product.image_url}
+                alt={product.name}
+                className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+              />
+
+              
+              <div className="absolute bottom-2 right-2 z-10">
+                <LikeButton product={product} />
+              </div>
             </div>
-            <p className="ml-2 mb-8">{product.name}</p>
+
+           
+            <div className="p-4 flex flex-col justify-between h-36">
+              <div>
+                <p className="text-gray-900 text-sm">{product.brand}</p>
+                <p className="text-lg font-semibold text-gray-900">{product.name}</p>
+              </div>
+              <p className="text-gray-600 font-bold text-lg mt-2">{product.price} SEK</p>
+            </div>
           </Link>
-          <LikeButton product={product} />
-          <AddToCartButton product={product} />
+
+          <div className="flex justify-around p-3 ">
+            <AddToCartButton product={product} />
+          </div>
         </div>
       ))}
     </div>
   );
-}
+};
 
 export default ProductGrid;

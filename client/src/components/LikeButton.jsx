@@ -21,9 +21,9 @@ const LikeButton = ({ product }) => {
       if (confirmed) {
         navigate("/login");
       }
-      return; 
+      return;
     }
-    
+
     if (isFavorite) {
       removeFavorite(product.id);
     } else {
@@ -32,8 +32,15 @@ const LikeButton = ({ product }) => {
   };
 
   return (
-    <button onClick={toggleFavorite} className="text-xl">
-      {isFavorite ? <FaHeart className="text-red-500" /> : <FaRegHeart />}
+    <button
+      onClick={toggleFavorite}
+      className="w-10 h-10 rounded-full flex items-center justify-center bg-black/40 hover:bg-black/60 transition-colors duration-300"
+    >
+      {isFavorite ? (
+        <FaHeart className="text-red-500 text-lg" />
+      ) : (
+        <FaRegHeart className="text-white text-lg" />
+      )}
     </button>
   );
 };

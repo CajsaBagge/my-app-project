@@ -22,12 +22,12 @@ const SearchPage = () => {
   }, [query]);
 
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">
+    <div className="p-6 mt-10">
+      <h1 className="text-2xl font-bold mb-4 text-center">
         Sökresultat för: "{query}"
       </h1>
 
-      <p className="mb-4">{results.length} produkter hittades</p>
+      <p className="mb-4 text-center">{results.length} produkter hittades</p>
 
       <ProductGrid products={results} />
     </div>

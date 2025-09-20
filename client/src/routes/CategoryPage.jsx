@@ -17,9 +17,11 @@ const CategoryPage = () => {
       .catch(err => console.error("Fel vid hämtning:", err));
   }, [categorySlug]);
 
+  
+
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">{categoryName}</h1>
+    <div className="p-6 mt-10">
+      <h1 className="text-2xl font-bold mb-4 text-center">{categoryName}</h1>
 
       {products.length === 0 ? (
         <p>Inga produkter i denna kategori.</p>

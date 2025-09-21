@@ -6,7 +6,9 @@ const LoginPage = () => {
   const { isLoggedIn, user, login, logout, error } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const redirectTo = location.state?.from || "/";
+
+  // Hela location-objektet sparas så vi kan navigera tillbaka exakt dit
+  const from = location.state?.from || { pathname: "/" };
 
   const [form, setForm] = useState({
     email: "",
@@ -22,7 +24,8 @@ const LoginPage = () => {
     e.preventDefault();
     try {
       await login(form.email, form.password);
-      navigate(redirectTo);
+      // Navigera tillbaka till den sidan användaren ville till
+      navigate(from, { replace: true });
     } catch (err) {
       console.error("Login misslyckades:", err.message);
     }

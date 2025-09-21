@@ -12,7 +12,7 @@ const DefaultLayout = () => {
     const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="">
+    <div>
       <header>
         <Header setMenuOpen={setMenuOpen} />
         <Navigation menuOpen={menuOpen} setMenuOpen={setMenuOpen}/>

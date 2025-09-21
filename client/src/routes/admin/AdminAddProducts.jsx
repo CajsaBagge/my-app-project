@@ -63,7 +63,6 @@ const AdminAddProducts = () => {
       >
         <h1 className="text-3xl font-bold text-gray-800 text-center mb-6">Ny produkt</h1>
 
-        {/* Fält */}
         <div className="flex flex-col gap-4">
           <input
             type="text"
@@ -73,6 +72,7 @@ const AdminAddProducts = () => {
             placeholder="Namn"
             className="p-3 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-400"
             required
+            maxLength={25}
           />
 
           <textarea

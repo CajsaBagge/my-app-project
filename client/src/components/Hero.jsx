@@ -5,7 +5,7 @@ const Hero = ({ title, subtitle, image, ctaText, ctaLink }) => {
     <section
       className="relative w-full h-[500px] sm:h-[600px] md:h-[700px] 
      flex items-center justify-center text-center sm:justify-start
-      lg:text-left px-4 sm:px-16 bg-gray-100 sm:mt-6"
+      lg:text-left px-4 sm:px-16 bg-gray-100 sm:mt-10"
       style={{
         backgroundImage: `url(${image})`,
         backgroundSize: "cover",

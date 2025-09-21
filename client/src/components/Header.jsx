@@ -1,22 +1,15 @@
-import { Link } from "react-router-dom";
-import Headerpic from "../../../server/public/assets/images/hjalmar&evert.png"
-import { FaHeart } from "react-icons/fa";
-import { FaShoppingBasket, FaBars} from "react-icons/fa";
+import { Link, useNavigate } from "react-router-dom";
+import Headerpic from "../../../server/public/assets/images/hjalmar&evert.png";
+import { FaHeart, FaShoppingBasket, FaBars, FaRegUserCircle } from "react-icons/fa";
 import { useCart } from "../context/CartContext";
-import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { FaRegUserCircle } from "react-icons/fa";
-
-
-
+import { useAuth } from "../context/AuthContext"; // ny import
 
 const Header = ({ setMenuOpen }) => {
-
   const [searchTerm, setSearchTerm] = useState("");
-
   const navigate = useNavigate();
-
   const { cart } = useCart();
+  const { isLoggedIn, user } = useAuth(); // här tar vi ut auth-data
 
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -27,10 +20,8 @@ const Header = ({ setMenuOpen }) => {
     setSearchTerm("");
   };
 
-
   return (
-
-    <header className="flex flex-col sm:flex-row  p-2 gap-4 ">
+    <header className="flex flex-col sm:flex-row p-2 ">
       <Link to="/">
         <img src={Headerpic} alt="Headern" className="max-h-40" />
       </Link>
@@ -42,15 +33,15 @@ const Header = ({ setMenuOpen }) => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Sök produkt"
-            className="w-80 rounded-xl px-3 py-2"
+            className="max-w-60 rounded-xl px-3 py-2"
           />
         </form>
 
-
-        <div className="flex gap-4 sm:ml-auto">
+        <div className="flex gap-4 sm:ml-auto items-center p-3">
           <Link to="/favorites">
             <FaHeart className="text-3xl" />
           </Link>
+
           <Link to="/basket" className="relative">
             <FaShoppingBasket className="text-3xl" />
             {totalItems > 0 && (
@@ -60,23 +51,28 @@ const Header = ({ setMenuOpen }) => {
             )}
           </Link>
 
+          {/* Login/User ikon med tooltip */}
+          <div className="relative group">
+            <Link to={isLoggedIn ? "/login" : "/login"}>
+              <FaRegUserCircle className="text-3xl mr-2" />
+            </Link>
+            {isLoggedIn && (
+              <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-purple-500 text-white text-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition">
+                Hej, {user.firstname}
+              </span>
+            )}
+          </div>
 
-          <Link to="/login">
-            <FaRegUserCircle className="text-3xl" />
-          </Link>
-
-            <button
-          className="sm:hidden text-3xl"
-          onClick={() => setMenuOpen(prev => !prev)}
-        >
-          <FaBars />
-        </button>
+          <button
+            className="sm:hidden text-3xl"
+            onClick={() => setMenuOpen(prev => !prev)}
+          >
+            <FaBars />
+          </button>
         </div>
-      
-
       </div>
     </header>
-
   );
-}
+};
+
 export default Header;

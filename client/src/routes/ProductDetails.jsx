@@ -20,8 +20,7 @@ const ProductDetails = () => {
 
   return (
     <div className="max-w-5xl mx-auto mt-12 p-2 ">
-      <div className="flex flex-col lg:flex-row gap-8">
-        {/* Produktbild */}
+      <div className="flex flex-col sm:flex-row gap-8">
         <div className="lg:w-1/2 h-80 lg:h-[500px] relative overflow-hidden rounded-xl">
           <img
             src={product.image_url}
@@ -29,22 +28,21 @@ const ProductDetails = () => {
             className="w-full h-full object-cover transform transition-transform duration-500 hover:scale-105"
           />
 
-          {/* LikeButton i nedre högra hörnet */}
           <div className="absolute bottom-4 right-4 z-10">
             <LikeButton product={product} customColor="white" />
           </div>
         </div>
 
         
-        <div className="lg:w-1/2 flex flex-col">
+        <div className="sm:w-1/2 flex flex-col">
           <div>
-            <h1 className="text-4xl font-bold mb-2">{product.name}</h1>
-            <p className="text-gray-900 mb-4">{product.brand}</p>
-            <p className="text-2xl font-bold text-gray-600 mb-6">{product.price} SEK</p>
+            <h1 className="text-4xl text-gray-900  font-bold mb-2">{product.name}</h1>
+            <p className="text-2xl mb-4 text-gray-600">{product.brand}</p>
+            <p className="text-2xl  text-gray-600 mb-6">{product.price} SEK</p>
             <p className="text-gray-500 mb-6">{product.description}</p>
           </div>
 
-          <div className="mt-4">
+          <div className="mt-4 flex justify-center items-center sm:justify-start">
             <AddToCartButton product={product} />
           </div>
         </div>

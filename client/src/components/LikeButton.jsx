@@ -12,7 +12,8 @@ const LikeButton = ({ product }) => {
 
   const isFavorite = favorites.some((fav) => fav.id === product.id);
 
-  const toggleFavorite = () => {
+  const toggleFavorite = (e) => {
+     e.preventDefault(); 
     if (!user) {
       const confirmed = window.confirm(
         "Du måste logga in för att lägga till favoriter. Vill du gå till login-sidan?"

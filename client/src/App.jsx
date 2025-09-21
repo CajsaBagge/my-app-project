@@ -36,6 +36,7 @@ import { AdminProvider } from "./context/Admin/AdminAuthContext";
 // Components
 import ProtectedRoute from "./components/ProtectedRoute";
 import ProtectedAdminRoute from "./components/Admin/ProtectedAdminRoute";
+import ScrollToTop from "./components/ScrollToTop";
 
 function App() {
   return (
@@ -45,6 +46,7 @@ function App() {
           <ProductProvider>
             <CartProvider>
               <AdminProvider>
+                <ScrollToTop /> 
                 <Routes>
                   {/* --- Publika sidor --- */}
                   <Route element={<DefaultLayout />}>

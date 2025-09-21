@@ -13,6 +13,10 @@ const BasketPage = () => {
   return (
     <>
 
+     <h1 className="text-2xl sm:text-3xl font-bold mb-4 text-center mt-10">
+        Varukorgen
+      </h1>
+
       <CartItemsList cart={cart} removeFromCart={removeFromCart} updateQuantity={updateQuantity} />
 
        <Link to="/checkout" className="flex items-center justify-center mt-10">

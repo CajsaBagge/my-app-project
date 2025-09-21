@@ -48,7 +48,7 @@ const Accordion = () => {
   return (
     <div>
       {/* ACCORDION - visas bara på < lg , från Flowbite */}
-      <div className="lg:hidden">
+      <div className="sm:hidden">
         {sections.map((section, index) => (
           <div key={index} className="border border-gray-100 rounded-t-xl mb-2">
             <button
@@ -76,7 +76,7 @@ const Accordion = () => {
       </div>
 
       
-      <div className="hidden lg:grid lg:grid-cols-3 gap-8">
+      <div className="hidden sm:grid sm:grid-cols-3 gap-8">
         {sections.map((section, index) => (
           <div key={index} className="p-5 border border-gray-200 rounded-xl bg-white shadow-sm hover:shadow-md">
             <h3 className="text-xl font-bold mb-3">{section.title}</h3>

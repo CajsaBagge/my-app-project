@@ -7,7 +7,12 @@ import Spots from "../components/Spots";
 const Home = () => {
   const { products } = useProducts();
 
-  const sortedProducts = [...products].sort(
+    const now = new Date();
+  const visibleProducts = products.filter(
+    (p) => new Date(p.publish_date) <= now
+  );
+
+  const sortedProducts = [...visibleProducts].sort(
     (a, b) => new Date(b.publish_date) - new Date(a.publish_date)
   );
 

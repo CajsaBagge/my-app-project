@@ -36,10 +36,9 @@ const RelatedProductsCarousel = ({ products, currentProductId }) => {
   if (slides.length === 0) return null;
 
   return (
-    <div className="hidden lg:block mt-16 max-w-screen-xl mx-auto px-4">
+    <div className="hidden sm:block mt-16 max-w-screen-xl mx-auto px-4">
       <h2 className="text-2xl font-bold mb-6 text-center">Liknande produkter</h2>
       <div className="relative">
-        {/* Prev-knapp */}
         <button
           onClick={prevSlide}
           className="absolute left-0 top-1/2 transform -translate-y-1/2 bg-white p-4 rounded-full shadow-md hover:bg-gray-100 transition z-20"
@@ -60,16 +59,15 @@ const RelatedProductsCarousel = ({ products, currentProductId }) => {
                   />
                 </div>
                 <div className="mt-2 flex justify-between items-center">
-                  <p className="text-gray-700 text-sm">{product.brand}</p>
-                  <p className="text-gray-600  font-bold">{product.price} SEK</p>
+                  <p className="text-gray-700 ">{product.brand}</p>
+                  <p className="text-gray-600 ">{product.price} SEK</p>
                 </div>
-                <p className="mt-1 text-gray-800 font-medium">{product.name}</p>
+                <p className="mt-1 text-gray-800 font-medium text-lg">{product.name}</p>
               </Link>
             </div>
           ))}
         </div>
 
-        {/* Next-knapp */}
         <button
           onClick={nextSlide}
           className="absolute right-0 top-1/2 transform -translate-y-1/2 bg-white p-4 rounded-full shadow-md hover:bg-gray-100 transition z-20"
